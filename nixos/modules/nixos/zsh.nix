@@ -10,6 +10,16 @@
     Defaults pwfeedback # password input feedback - makes typed password visible as asterisks
   '';
 
+  # 2. Home Manager Settings
+  home-manager.users."filo" = {
+    home.file."p10k.zsh" = {
+      enable = true;
+      source = ./../../../configs/.p10k.zsh;
+      target = ".p10k.zsh";
+    };
+    home.stateVersion = "26.05"; # Match your current state version
+  };
+
   programs.zsh = {
     enable = true;
     enableCompletion = true;
