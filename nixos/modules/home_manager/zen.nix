@@ -89,7 +89,7 @@ in
         "zen.workspaces.continue-where-left-off" = true;
 
         # Zen Mod Settings
-        "theme.custom_uifont.custom" = "sans-serif";
+        "theme.custom_uifont.custom" = "Cascadia Code NF";
         "theme.custom_uifont.default" = "Serif";
         "theme.custom_uifont.shadow" = "none";
         "psu.tab_title_fixes.font_size" = "13px";

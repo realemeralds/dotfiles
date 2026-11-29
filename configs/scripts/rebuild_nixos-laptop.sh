@@ -19,7 +19,8 @@ set -e
 pushd ~/dotfiles/nixos/
 
 # Early return if no changes were detected (https://stackoverflow.com/questions/3878624/how-do-i-programmatically-determine-if-there-are-uncommitted-changes)
-if [[ -z "$(git status -s)" ]]; then
+# Skip the check if --force is present.
+if [[ -z "$(git status -s)" && !($* == --force) ]]; then
     echo "No changes detected, exiting."
     popd
     exit 0
@@ -35,13 +36,13 @@ git diff -U0
 echo "NixOS Rebuilding..."
 
 # Rebuild, output simplified errors, log trackebacks
-sudo nixos-rebuild switch --flake ~/dotfiles/nixos#nixos &>nixos-switch.log || (cat nixos-switch.log | grep --color error && exit 1)
+sudo nixos-rebuild switch --flake ~/dotfiles/nixos/#nixos-laptop &>nixos-switch.log || (cat nixos-switch.log | grep --color error && exit 1)
 
 # Get current generation metadata
 current=$(nixos-rebuild list-generations --json | jq '.[] | select (.current == true) | "\(.generation) \(.date) \(.nixosVersion) \(.kernelVersion)"')
 
 # Commit all changes witih the generation metadata
-git commit -am "$current"
+git commit -am "filo@nixos-laptop $current"
 git push
 
 # Back to where you were
