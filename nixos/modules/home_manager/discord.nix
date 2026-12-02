@@ -56,7 +56,7 @@
         fakeNitro.enable = true;
         clearUrls.enable = true;
         noBlockedMessages.enable = true;
-        youtubeAdblock.enable = true;
+        betterYouTubeEmbeds.enable = true; # removed.
         customSounds = {
           enable = true;
           callCalling = "{\"enabled\":true,\"selectedSound\":\"custom\",\"volume\":100,\"useFile\":false,\"selectedFileId\":\"a36ab575-599f-4947-941a-54f79f0a0a1c\"}";

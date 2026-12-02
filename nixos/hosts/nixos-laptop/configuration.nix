@@ -104,7 +104,7 @@
     alsa.support32Bit = true;
     pulse.enable = true;
     # If you want to use JACK applications, uncomment this
-    jack.enable = true;
+    # jack.enable = true; # impure, use pw-jack if needed
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.

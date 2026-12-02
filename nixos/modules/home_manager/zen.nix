@@ -101,7 +101,7 @@ in
         "7190e4e9-bead-4b40-8f57-95d852ddc941" # Tab Title Fixes
       ];
 
-      keyboardShortcutsVersion = 20;
+      # keyboardShortcutsVersion = 20; # removed in 1.24b.
       keyboardShortcuts = [
         {
           id = "zen-compact-mode-toggle";
