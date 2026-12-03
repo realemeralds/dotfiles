@@ -103,7 +103,7 @@
         };
         ipv4 = {
           address1 = "10.122.204.2/32";
-          dns = "192.168.1.69;";
+          dns = "1.1.1.1;"; # 192.168.1.69 not working
           dns-priority = "-50";
           dns-search = "~;";
           method = "manual";
