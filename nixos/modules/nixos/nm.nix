@@ -94,7 +94,7 @@
       };
       wg0 = {
         connection = {
-          autoconnect = "true";
+          autoconnect = "false";
           id = "wg0";
           interface-name = "wg0";
           timestamp = "1796275667";
