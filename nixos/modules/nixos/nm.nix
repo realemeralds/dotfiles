@@ -92,6 +92,36 @@
           key-mgmt = "wpa-eap";
         };
       };
+      wg0 = {
+        connection = {
+          id = "wg0";
+          interface-name = "wg0";
+          timestamp = "1796275667";
+          type = "wireguard";
+          uuid = "049d5b39-0138-4f88-a3c9-9afa8158950c";
+        };
+        ipv4 = {
+          address1 = "10.122.204.2/32";
+          dns = "192.168.1.69;";
+          dns-priority = "-50";
+          dns-search = "~;";
+          method = "manual";
+        };
+        ipv6 = {
+          addr-gen-mode = "default";
+          method = "disabled";
+        };
+        proxy = { };
+        wireguard = {
+          private-key = "$wg_private_key";
+        };
+        "$wg_peer_0" = {
+          allowed-ips = "192.168.1.0/24;";
+          endpoint = "$wg_endpoint";
+          preshared-key = "$wg_preshared_key";
+          preshared-key-flags = "0";
+        };
+      };
     };
   };
 }
