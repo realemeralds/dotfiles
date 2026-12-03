@@ -7,31 +7,6 @@
   networking.networkmanager.ensureProfiles = {
     environmentFiles = [ "/run/secrets/network-manager.env" ];
     profiles = {
-      "filo-hotspot" = {
-        connection = {
-          id = "filo-hotspot";
-          interface-name = "wlo1";
-          type = "wifi";
-          uuid = "27e5896c-1940-4bc4-ac03-ac7a2fc47199";
-        };
-        ipv4 = {
-          method = "auto";
-        };
-        ipv6 = {
-          addr-gen-mode = "default";
-          method = "auto";
-        };
-        proxy = { };
-        wifi = {
-          mode = "infrastructure";
-          ssid = "filo-hotspot";
-        };
-        wifi-security = {
-          auth-alg = "open";
-          key-mgmt = "wpa-psk";
-          psk = "$hotspot_pw";
-        };
-      };
       SINGTEL-9DPY = {
         connection = {
           id = "SINGTEL-9DPY";
@@ -90,6 +65,31 @@
         wifi-security = {
           auth-alg = "open";
           key-mgmt = "wpa-eap";
+        };
+      };
+      "Matt's A57" = {
+        connection = {
+          id = "Auto Matt's A57";
+          interface-name = "wlo1";
+          type = "wifi";
+          uuid = "277a3cd3-a543-47a3-86cf-72d4e796572b";
+        };
+        ipv4 = {
+          method = "auto";
+        };
+        ipv6 = {
+          addr-gen-mode = "default";
+          method = "auto";
+        };
+        proxy = { };
+        wifi = {
+          mode = "infrastructure";
+          ssid = "Matt's A57";
+        };
+        wifi-security = {
+          auth-alg = "open";
+          key-mgmt = "wpa-psk";
+          psk = "$hotspot_pw";
         };
       };
       wg0 = {
