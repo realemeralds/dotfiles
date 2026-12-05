@@ -103,6 +103,7 @@
           tamasfe.even-better-toml
           aaron-bond.better-comments
           ms-python.python
+          ms-python.vscode-pylance
           matthewpi.caddyfile-support
         ]
         ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
