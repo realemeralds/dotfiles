@@ -81,15 +81,19 @@
         };
 
         "git.openRepositoryInParentFolders" = "always";
+
         "evenBetterToml.formatter.indentString" = "  ";
         "evenBetterToml.formatter.indentEntries" = true;
         "evenBetterToml.formatter.indentTables" = true;
+
         "vscord.app.name" = "Visual Studio Code";
         "vscord.status.problems.enabled" = false;
         "vscord.status.image.large.idle.key" =
           "https://cp.filo.party/shareddocs/profile/deadpan01.png?k=GVxT";
         "vscord.status.image.large.notInFile.key" =
           "https://cp.filo.party/shareddocs/profile/deadpan01.png?k=GVxT";
+
+        "python.analysis.typeCheckingMode" = "standard";
       };
       languageSnippets.cpp = lib.importJSON ./cpp.json;
       keybindings = lib.importJSON ./keybindings.json;
