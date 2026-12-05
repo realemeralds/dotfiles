@@ -40,6 +40,7 @@
           "strings" = "off";
         };
         "editor.tabSize" = 4;
+        "editor.semanticHighlighting.enabled" = true;
         "debug.onTaskErrors" = "abort";
 
         "[nix]" = {
