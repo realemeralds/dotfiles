@@ -1,6 +1,6 @@
 { pkgs, ... }: {
   boot.loader = {
-    timeout = 2;
+    timeout = 0;
     systemd-boot.enable = false;
 
     efi = {
