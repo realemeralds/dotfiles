@@ -40,6 +40,12 @@ in
             .cm-line:has(+ .cm-embed-block.cm-table-widget) br {
               display: none;
             }
+
+            /* disable ligatures in code */
+            code, pre, .cm-s-obsidian .cm-inline-code {
+              font-variant-ligatures: none;
+              font-feature-settings: "liga" 0, "calt" 0;
+            }
           '';
         }
       ];
