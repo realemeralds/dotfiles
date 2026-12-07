@@ -41,7 +41,7 @@ in
               display: none;
             }
 
-            /* disable ligatures in code */
+            /* disable ligatures */
             body {
               font-variant-ligatures: none;
               font-feature-settings: "liga" 0, "calt" 0;
