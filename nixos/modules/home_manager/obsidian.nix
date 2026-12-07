@@ -42,7 +42,7 @@ in
             }
 
             /* disable ligatures in code */
-            code, pre, .cm-s-obsidian .cm-inline-code {
+            body {
               font-variant-ligatures: none;
               font-feature-settings: "liga" 0, "calt" 0;
             }
