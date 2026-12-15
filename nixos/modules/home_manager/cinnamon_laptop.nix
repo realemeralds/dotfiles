@@ -197,6 +197,8 @@ with lib.hm.gvariant;
     };
 
     "org/cinnamon/desktop/wm/preferences" = {
+      min-window-opacity = 30;
+      mouse-button-modifier = "";
       titlebar-font = "Google Sans Medium 10";
     };
 
@@ -348,7 +350,7 @@ with lib.hm.gvariant;
       disable-workarounds = false;
       focus-mode = "click";
       focus-new-windows = "smart";
-      mouse-button-modifier = "<Alt>";
+      mouse-button-modifier = "";
       num-workspaces = 4;
       raise-on-click = true;
       resize-with-right-button = true;
