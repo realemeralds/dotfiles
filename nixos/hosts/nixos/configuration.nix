@@ -36,11 +36,12 @@
     ../../modules/nixos/neofetch.nix
     ../../modules/nixos/itch.nix
     ../../modules/nixos/restic.nix
+    ../../modules/nixos/lutris.nix
+    ../../modules/nixos/parsec.nix
     ../../modules/nixos/samba.nix
     ../../modules/nixos/spotify.nix
     ../../modules/nixos/steam.nix
     ../../modules/nixos/sunshine.nix
-    ../../modules/nixos/parsec.nix
     ../../modules/nixos/syncthing.nix
     ../../modules/nixos/mcsr.nix
   ];
