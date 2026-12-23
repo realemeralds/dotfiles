@@ -110,6 +110,7 @@
           ms-python.python
           ms-python.vscode-pylance
           matthewpi.caddyfile-support
+          timonwong.shellcheck
         ]
         ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
           {
@@ -123,6 +124,12 @@
             publisher = "LeonardSSH";
             version = "5.3.9";
             sha256 = "DZlIlxFEI4h5304771yZgQt6FiNVCqgzlH2qe1B1Riw=";
+          }
+          {
+            name = "bash-debug";
+            publisher = "rogalmic";
+            version = "0.3.9";
+            sha256 = "f8FUZCvz/PonqQP9RCNbyQLZPnN5Oce0Eezm/hD19Fg=";
           }
         ];
     };
