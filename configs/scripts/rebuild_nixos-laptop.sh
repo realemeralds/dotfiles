@@ -10,7 +10,8 @@
 # As I hope was clear from the video, I am new to nixos, and there may be other, better, options, in which case I'd love to know them! (I'll update the gist if so)
 
 # 0atman's rebuild script that commits on a successful build (from https://gist.github.com/0atman/1a5133b842f929ba4c1e195ee67599d5)
-set -e
+set -euo pipefail
+IFS=$'\n\t'
 
 # Edit your config
 # $EDITOR configuration.nix
