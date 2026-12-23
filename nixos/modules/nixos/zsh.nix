@@ -64,11 +64,10 @@
       mv="mv -i" \
       rm="rm -Iv" \
       df="df -h" \
-      du="du -h -d 1" \
+      du="du -h -d 1 | sort hr" \
       k="killall" \
-      p="ps aux | grep $1" \
       man="batman" \
-      lsbc="lsblk | bat -l conf -p" \
+      lsblk="lsblk | bat -l conf -p" \
       freec="free -h | bat -l cpuinfo -p" \
       sensors="sensors | bat -l cpuinfo -p" \
       exiftool="/usr/bin/vendor_perl/exiftool" \
