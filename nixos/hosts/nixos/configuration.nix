@@ -123,7 +123,10 @@
 
   home-manager = {
     useGlobalPkgs = true; # Use existing nixpkgs install (https://discourse.nixos.org/t/home-manager-does-not-allowunfree/25681/8)
-    extraSpecialArgs = { inherit inputs; }; # also pass inputs to home-manager modules
+    extraSpecialArgs = {
+      inherit inputs; # also pass inputs to home-manager modules
+      inherit (config.networking) hostName; # pass hostName for scripts.nix
+    };
     users = {
       "filo" = import ./home.nix;
     };

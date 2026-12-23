@@ -11,6 +11,7 @@
     ../../modules/home_manager/git.nix
     ../../modules/home_manager/kitty.nix
     ../../modules/home_manager/obsidian.nix
+    ../../modules/home_manager/scripts.nix
     ../../modules/home_manager/sxhkd.nix
     ../../modules/home_manager/xdg.nix
     ../../modules/home_manager/zen.nix
@@ -29,12 +30,6 @@
   # want to update the value, then make sure to first check the Home Manager
   # release notes.
   home.stateVersion = "26.05"; # Please read the comment before changing.
-
-  # Append ~/scripts to PATH (https://discourse.nixos.org/t/link-scripts-to-bin-home-manager/41774/2)
-  programs.bash.enable = true;
-  home.sessionPath = [
-    "$HOME/scripts"
-  ];
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
