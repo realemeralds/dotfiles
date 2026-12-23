@@ -73,6 +73,10 @@
       fk='sudo $(fc -ln -1)' \
       bathelp='bat --plain --language=help'
 
+      help() {
+          "$@" --help 2>&1 | bathelp
+      }
+
       # https://github.com/dylanaraps/fff#cd-on-exit
       f() {
           fff "$@"
