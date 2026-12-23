@@ -70,7 +70,7 @@
       lsblk="lsblk | bat -l conf -p" \
       free="free -h | bat -l cpuinfo -p" \
       sensors="sensors | bat -l cpuinfo -p" \
-      fk="sudo !!"
+      fk='sudo !!'
 
       # https://github.com/dylanaraps/fff#cd-on-exit
       f() {
