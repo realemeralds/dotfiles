@@ -68,11 +68,10 @@
       k="killall" \
       man="batman" \
       lsblk="lsblk | bat -l conf -p" \
-      freec="free -h | bat -l cpuinfo -p" \
+      free="free -h | bat -l cpuinfo -p" \
       sensors="sensors | bat -l cpuinfo -p" \
-      exiftool="/usr/bin/vendor_perl/exiftool" \
-
-      bathelp='bat --plain --language=help'
+      fk="sudo !!" \
+      bathelp='bat --plain --language=help' \
       help() {
           "$@" --help 2>&1 | bathelp
       }
@@ -81,15 +80,6 @@
       f() {
           fff "$@"
           cd "$(cat "''${XDG_CACHE_HOME:=''${HOME}/.cache}/fff/.fff_d")"
-      }
-
-      # From Gemini
-      fk() {
-          if (( $#history )); then
-              eval "sudo $history[$((HISTCMD-1))]"
-          else
-              echo "No history found"
-          fi
       }
 
       export FFF_KEY_GO_TRASH="off"
