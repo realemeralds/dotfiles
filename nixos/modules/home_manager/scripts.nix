@@ -1,8 +1,9 @@
 { hostName, ... }:
 {
   # Append ~/scripts to PATH (https://discourse.nixos.org/t/link-scripts-to-bin-home-manager/41774/2)
+  programs.bash.enable = true;
   home.sessionPath = [
-    "~/scripts"
+    "$HOME/scripts"
   ];
 
   home.file =
