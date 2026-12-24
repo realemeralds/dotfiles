@@ -2,7 +2,7 @@
 {
   # Append ~/scripts to PATH (https://discourse.nixos.org/t/link-scripts-to-bin-home-manager/41774/2)
   home.sessionPath = [
-    "$HOME/scripts"
+    "~/scripts"
   ];
 
   home.file =
