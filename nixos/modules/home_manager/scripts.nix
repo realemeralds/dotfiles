@@ -1,7 +1,7 @@
 { hostName, ... }:
 {
   # Append ~/scripts to PATH (https://discourse.nixos.org/t/link-scripts-to-bin-home-manager/41774/2)
-  programs.bash.enable = true;
+  programs.bash.enable = true; # I don't fully understand why this line is needed, given that zsh is enabled.
   home.sessionPath = [
     "$HOME/scripts"
   ];
