@@ -15,16 +15,11 @@
   programs.nixcord = {
     enable = true;
 
-    # Choose your Discord mod client (enable at most one of these two)
-    # discord.vencord.enable = true; # Standard Vencord
-    discord.equicord.enable = true; # Equicord (has more plugins)
-
-    # Or these
-    # vesktop.enable = true;
-    # dorion.enable = true;
-    # legcord.enable = true;
-
-    discord.krisp.enable = true;
+    discord.electron = {
+      enable = true;
+      clientMod = "equicord";
+      krisp.enable = true;
+    };
 
     # Theming
     # quickCss = ''

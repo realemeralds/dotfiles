@@ -83,7 +83,7 @@
   services.xserver.excludePackages = [ pkgs.xterm ];
 
   # Enable the Cinnamon Desktop Environment.
-  services.xserver.desktopManager.cinnamon.enable = true;
+  services.desktopManager.cinnamon.enable = true;
   services.xserver.displayManager.lightdm.enable = true;
 
   # Configure keymap in X11
