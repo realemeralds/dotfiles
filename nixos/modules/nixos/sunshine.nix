@@ -35,10 +35,10 @@
     autoLogin.user = "filo";
   };
 
-  # From ChatGPT
+  # From ChatGPT (https://chatgpt.com/c/6b3098fb-db8c-83ee-94da-7400a230fdb7)
   systemd.user.services.sunshine = {
     serviceConfig.ExecStartPost = [
-      "${pkgs.systemd}/bin/busctl --user call org.cinnamon.ScreenSaver /org/cinnamon/ScreenSaver org.cinnamon.ScreenSaver Lock"
+      "${pkgs.systemd}/bin/busctl --user call org.cinnamon.ScreenSaver /org/cinnamon/ScreenSaver org.cinnamon.ScreenSaver Lock s ''"
     ];
   };
 
