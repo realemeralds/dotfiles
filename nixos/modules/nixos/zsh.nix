@@ -65,6 +65,7 @@
       rm="rm -Iv" \
       df="df -h" \
       du="du -h" \
+      dus="du -h -d 1 | sort -hr" \
       k="killall" \
       man="batman" \
       lsblk="lsblk | bat -l conf -p" \
