@@ -38,7 +38,7 @@
   # From ChatGPT
   systemd.user.services.sunshine = {
     serviceConfig.ExecStartPost = [
-      "${pkgs.cinnamon-screensaver}/bin/cinnamon-screensaver --lock"
+      "${pkgs.cinnamon-screensaver}/bin/cinnamon-screensaver-command -l"
     ];
   };
 
