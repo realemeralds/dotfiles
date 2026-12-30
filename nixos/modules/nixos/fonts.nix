@@ -19,6 +19,7 @@
     (google-fonts.override {
       fonts = [
         "GoogleSansCode"
+        "ArbutusSlab"
       ];
     })
   ];
