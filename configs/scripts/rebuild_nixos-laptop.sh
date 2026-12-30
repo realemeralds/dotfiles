@@ -30,8 +30,11 @@ git diff -U0
 
 echo "NixOS Rebuilding..."
 
-# Rebuild, output simplified errors, log trackebacks
-sudo nixos-rebuild switch --flake ~/dotfiles/nixos/#nixos-laptop &>nixos-switch.log || (cat nixos-switch.log | grep --color error && exit 1)
+# Rebuild, output simplified errors, log tracebacks
+sudo nixos-rebuild switch --flake ~/dotfiles/nixos/#nixos 2>&1 | tee nixos-switch.log || {
+  grep --color -i error nixos-switch.log
+  exit 1
+}
 
 # Get current generation metadata
 current=$(nixos-rebuild list-generations --json | jq '.[] | select (.current == true) | "\(.generation) \(.date) \(.nixosVersion) \(.kernelVersion)"')
