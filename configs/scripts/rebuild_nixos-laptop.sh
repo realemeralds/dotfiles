@@ -3,10 +3,10 @@
 set -euo pipefail
 IFS=$'\n\t'
 
-forceFlag=1;
+forceFlag=false;
 for arg; do
     if [[ $arg == "-f" || $arg == "--force" ]]; then
-        forceFlag=0;
+        forceFlag=true;
     fi
 done
 
@@ -15,7 +15,7 @@ pushd ~/dotfiles/nixos/
 
 # Early return if no changes were detected (https://stackoverflow.com/questions/3878624/how-do-i-programmatically-determine-if-there-are-uncommitted-changes)
 # Skip the check if --force or -f is present.
-if [[ -z "$(git status -s)" && $forceFlag == 1 ]]; then
+if [[ -z "$(git status -s)" && $forceFlag == false ]]; then
     echo "No changes detected, exiting."
     popd
     exit 0
