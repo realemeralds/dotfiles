@@ -35,6 +35,7 @@
     # Applications
     ../../modules/nixos/neofetch.nix
     ../../modules/nixos/itch.nix
+    ../../modules/nixos/readest.nix
     ../../modules/nixos/restic.nix
     ../../modules/nixos/lutris.nix
     ../../modules/nixos/parsec.nix

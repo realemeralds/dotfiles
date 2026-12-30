@@ -25,5 +25,6 @@
     bat-extras.batman
     xclip
     fff
+    btop
   ];
 }
