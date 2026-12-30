@@ -1,27 +1,21 @@
 #!/usr/bin/env bash
-#
-# I believe there are a few ways to do this:
-#
-#    1. My current way, using a minimal /etc/nixos/configuration.nix that just imports my config from my home directory (see it in the gist)
-#    2. Symlinking to your own configuration.nix in your home directory (I think I tried and abandoned this and links made relative paths weird)
-#    3. My new favourite way: as @clot27 says, you can provide nixos-rebuild with a path to the config, allowing it to be entirely inside your dotfies, with zero bootstrapping of files required.
-#       `nixos-rebuild switch -I nixos-config=path/to/configuration.nix`
-#    4. If you uses a flake as your primary config, you can specify a path to `configuration.nix` in it and then `nixos-rebuild switch —flake` path/to/directory
-# As I hope was clear from the video, I am new to nixos, and there may be other, better, options, in which case I'd love to know them! (I'll update the gist if so)
-
 # 0atman's rebuild script that commits on a successful build (from https://gist.github.com/0atman/1a5133b842f929ba4c1e195ee67599d5)
 set -euo pipefail
 IFS=$'\n\t'
 
-# Edit your config
-# $EDITOR configuration.nix
+forceFlag=1;
+for arg; do
+    if [[ $arg == "-f" || $arg == "--force" ]]; then
+        forceFlag=0;
+    fi
+done
 
 # cd to your config dir
 pushd ~/dotfiles/nixos/
 
 # Early return if no changes were detected (https://stackoverflow.com/questions/3878624/how-do-i-programmatically-determine-if-there-are-uncommitted-changes)
 # Skip the check if --force is present.
-if [[ -z "$(git status -s)" && !($* == --force) ]]; then
+if [[ -z "$(git status -s)" && $forceFlag ]]; then
     echo "No changes detected, exiting."
     popd
     exit 0
