@@ -1,4 +1,9 @@
-{ inputs, pkgs, ... }:
+{
+  inputs,
+  pkgs,
+  lib,
+  ...
+}:
 let
   mkPluginUrl = id: "https://addons.mozilla.org/firefox/downloads/latest/${id}/latest.xpi";
 
@@ -27,7 +32,6 @@ let
   );
 in
 {
-  # TODO: Declarative bookmarks and pinned tabs.
   # Imports are in configuration.nix
   imports = [
     # inputs.zen-browser.homeModules.twilight
@@ -47,7 +51,7 @@ in
       DisablePocket = true;
       DisableTelemetry = true;
       DontCheckDefaultBrowser = true;
-      NoDefaultBookmarks = true;
+      NoDefaultBookmarks = lib.mkForce true; # Due to a default somewhere else I think?
       EnableTrackingProtection = {
         Value = true;
         Locked = true;
@@ -133,6 +137,14 @@ in
             github-icon = "https://github.com/favicon.ico";
           in
           {
+            "FMHY" = {
+              urls = [ { template = "https://fmhy.net/?q={searchTerms}"; } ];
+              icon = "https://fmhy.net/fmhy.ico";
+              definedAliases = [
+                "@fmhy"
+                "@f"
+              ];
+            };
             "NixOS Packages" = {
               urls = [
                 {
@@ -202,11 +214,7 @@ in
             };
             "Github" = {
               name = "GitHub";
-              urls = [
-                {
-                  template = "https://github.com/search?q={searchTerms}";
-                }
-              ];
+              urls = [ { template = "https://github.com/search?q={searchTerms}"; } ];
               icon = github-icon;
               definedAliases = [
                 "@gh"
@@ -214,9 +222,75 @@ in
               ];
             };
             google.metaData.alias = "@g"; # builtin engines only support specifying one additional alias
+
+            # Hide existing stuff (who uses bing LOLLLLLL)
             bing.metaData.hidden = true;
             ebay.metaData.hidden = true;
           };
+      };
+
+      pinsForce = true;
+      pinsForceAction = "demote";
+      spacesForce = true; # Delete spaces not declared here
+      spaces = {
+        "Space 1" = {
+          position = 1000;
+          pins."WhatsApp" = {
+            url = "https://web.whatsapp.com/";
+            position = 100;
+          };
+          pins."Email" = {
+            url = "https://mail.google.com/mail/u/0/";
+            position = 101;
+          };
+          pins."Junior Training Sheet" = {
+            url = "https://docs.google.com/spreadsheets/d/1VV8pN6GlcjrxnYdiuydnj7NhPAXhJLQZEU0svVEVAIQ/edit?gid=875728324#gid=875728324";
+            position = 102;
+          };
+        };
+        "Space 2" = {
+          position = 2000;
+          pins."WhatsApp" = {
+            url = "https://web.whatsapp.com/";
+            position = 100;
+          };
+          pins."Email" = {
+            url = "https://mail.google.com/mail/u/0/";
+            position = 101;
+          };
+        };
+      };
+
+      bookmarks = {
+        force = true; # Rewrite bookmarks on each rebuild (overwrite browser changes)
+        settings = [
+          {
+            name = "Bookmarks Toolbar";
+            toolbar = true;
+            bookmarks = [
+              {
+                name = "fmhy";
+                url = "https://fmhy.net/";
+              }
+              {
+                name = "awesome lists :D";
+                url = "https://awesome.ecosyste.ms/";
+              }
+              {
+                name = "awesome sets";
+                url = "https://www.youtube.com/playlist?list=PLnXjR45u52aEF0mDRFG2qi5Xo_jVvtP25";
+              }
+              {
+                name = "tiny desk";
+                url = "https://www.youtube.com/playlist?list=PLnXjR45u52aHeDQKuMAmex3QzlBdk7fWk";
+              }
+              {
+                name = "watch later... pls?";
+                url = "https://www.youtube.com/playlist?list=WL";
+              }
+            ];
+          }
+        ];
       };
     };
   };
