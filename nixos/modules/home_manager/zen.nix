@@ -51,7 +51,6 @@ in
       DisablePocket = true;
       DisableTelemetry = true;
       DontCheckDefaultBrowser = true;
-      NoDefaultBookmarks = lib.mkForce true; # Due to a default somewhere else I think?
       EnableTrackingProtection = {
         Value = true;
         Locked = true;

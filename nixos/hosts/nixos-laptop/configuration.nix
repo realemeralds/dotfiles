@@ -34,6 +34,7 @@
 
     # Applications
     ../../modules/nixos/neofetch.nix
+    ../../modules/nixos/readest.nix
     ../../modules/nixos/mcsr.nix
     ../../modules/nixos/parsec.nix
     ../../modules/nixos/steam.nix

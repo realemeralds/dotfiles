@@ -31,7 +31,7 @@ git diff -U0
 echo "NixOS Rebuilding..."
 
 # Rebuild, output simplified errors, log tracebacks
-sudo nixos-rebuild switch --flake ~/dotfiles/nixos/#nixos 2>&1 | tee nixos-switch.log || {
+sudo nixos-rebuild switch --flake ~/dotfiles/nixos/#nixos-laptop 2>&1 | tee nixos-switch.log || {
   grep --color -i error nixos-switch.log
   exit 1
 }
