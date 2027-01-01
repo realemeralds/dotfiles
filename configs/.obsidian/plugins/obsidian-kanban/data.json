@@ -18,5 +18,7 @@
     }
   ],
   "show-relative-date": true,
-  "move-tags": true
+  "move-tags": true,
+  "lane-width": 380,
+  "full-list-lane-width": false
 }
