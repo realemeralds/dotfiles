@@ -276,6 +276,10 @@ in
                 url = "https://z-lib.gd";
               }
               {
+                name = "scihub";
+                url = "https://https://sci-hub.sg/";
+              }
+              {
                 name = "awesome lists :D";
                 url = "https://awesome.ecosyste.ms/";
               }
