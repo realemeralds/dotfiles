@@ -272,6 +272,10 @@ in
                 url = "https://fmhy.net/";
               }
               {
+                name = "zlib";
+                url = "https://z-lib.gd";
+              }
+              {
                 name = "awesome lists :D";
                 url = "https://awesome.ecosyste.ms/";
               }
@@ -282,6 +286,10 @@ in
               {
                 name = "tiny desk";
                 url = "https://www.youtube.com/playlist?list=PLnXjR45u52aHeDQKuMAmex3QzlBdk7fWk";
+              }
+              {
+                name = "music to listen to";
+                url = "https://www.youtube.com/playlist?list=PLeq773rK4YYM";
               }
               {
                 name = "watch later!!!";
